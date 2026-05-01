@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | OG Generator Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-blob"></div>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-m">M</span>
+                <span class="logo-text">Metus Clone</span>
+            </div>
+            <div class="nav-right">
+                <button class="upgrade-btn">Upgrade Plan</button>
+                <div class="user-profile">
+                    <span class="user-initial">G</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="app-container">
+        <!-- Sidebar / Configuration -->
+        <div class="sidebar">
+            <div class="card profile-card">
+                <div class="profile-info">
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Avatar" class="avatar">
+                    <div class="profile-text">
+                        <h3>Newbie Gagal</h3>
+                        <p>100010028887207</p>
+                    </div>
+                </div>
+                <i class="fas fa-check-circle verified-icon"></i>
+            </div>
+
+            <div class="card form-card">
+                <div class="form-group">
+                    <label>Facebook Pages</label>
+                    <div class="select-wrapper">
+                        <div class="select-icon blue-bg"><i class="fas fa-users"></i></div>
+                        <select id="fb-pages-select">
+                            <option>Pilih Halaman...</option>
+                        </select>
+                        <i class="fas fa-chevron-down select-chevron"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Ad Accounts</label>
+                    <div class="select-wrapper">
+                        <select id="fb-ads-select" class="no-icon-select">
+                            <option>Pilih Akun Iklan...</option>
+                        </select>
+                        <i class="fas fa-chevron-down select-chevron"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Primary text</label>
+                    <div class="textarea-wrapper">
+                        <textarea id="primary-text" placeholder="PrimarytextPlaccholder"></textarea>
+                        <button class="icon-btn"><i class="far fa-smile"></i></button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Destination URL :</label>
+                    <input type="text" id="destination-url" placeholder="https://metus.vn">
+                </div>
+
+                <div class="form-group">
+                    <label>Display URL :</label>
+                    <input type="text" id="display-url" placeholder="facebook.com">
+                </div>
+
+                <div class="form-toggle-group">
+                    <label>Fake more</label>
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                
+                <!-- Input untuk Vercel (Metode Clickable + Spoofing) -->
+                <div class="form-group">
+                    <label>Vercel App URL</label>
+                    <input type="text" id="vercel-url" placeholder="https://nama-proyek.vercel.app">
+                    <p style="font-size: 11px; color: var(--text-secondary); margin-top: 5px;">Masukkan URL Vercel Anda setelah deploy.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="preview-section">
+            <div class="card preview-card">
+                <div class="preview-header">
+                    <div class="preview-title-placeholder">Preview</div>
+                    <button id="publish-btn" class="publish-btn">POST TO FACEBOOK</button>
+                </div>
+
+                <div class="preview-content">
+                    <div class="preview-header-meta">
+                        <div class="preview-profile">
+                            <div class="select-icon blue-bg"><i class="fas fa-users"></i></div>
+                            <div class="preview-profile-text">
+                                <h4>Nama Halaman Anda</h4>
+                                <p>Sponsored · <i class="fas fa-globe-americas"></i></p>
+                            </div>
+                        </div>
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+
+                    <div class="preview-primary-text-container">
+                        <p id="preview-primary-text">Teks utama postingan akan muncul di sini...</p>
+                    </div>
+
+                    <div class="preview-media" id="media-area">
+                        <img id="preview-image" src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=2070" class="media-img">
+                        
+                        <div class="media-overlay" id="media-overlay">
+                            <button class="add-photos-btn" id="upload-trigger">
+                                <i class="fas fa-images"></i> Add Photos
+                            </button>
+                            <div class="play-btn" id="preview-play-btn">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <input type="file" id="image-upload" style="display: none;" accept="image/*">
+                    </div>
+
+                    <div class="preview-footer">
+                        <p id="preview-display-url">FACEBOOK.COM</p>
+                        <h4 id="preview-caption">Judul Card / Caption</h4>
+                        <button class="learn-more-btn">Learn More</button>
+                    </div>
+
+                    <div class="preview-actions">
+                        <span><i class="far fa-thumbs-up"></i> Like</span>
+                        <span><i class="far fa-comment"></i> Comment</span>
+                        <span><i class="far fa-share-square"></i> Share</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Output -->
+    <div id="output-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-check-circle" style="color: var(--success-green);"></i> Link Berhasil Dibuat!</h2>
+            <p>Silakan copy kode HTML di bawah ini dan simpan sebagai <b>index.html</b>.</p>
+            <textarea id="html-output" readonly></textarea>
+            <div class="modal-footer">
+                <button id="copy-html-btn" class="action-btn"><i class="far fa-copy"></i> Copy HTML</button>
+                <button id="download-html-btn" class="action-btn secondary"><i class="fas fa-download"></i> Download</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
